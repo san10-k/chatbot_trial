@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>自治体ポータル（検証用ダミー）</title>
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --text:#1a1a1a;
+      --muted:#5b7563;
+      --border:#e3e7ee;
+      --accent:#30bb4e;
+      --accent2:#006b26;
+      --danger:#b00020;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+      --radius: 14px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--max); margin:0 auto; padding:0 16px}
+    .test-banner{
+      background: #fff1f2;
+      border-bottom: 2px solid #fecdd3;
+      color: var(--danger);
+      font-weight: 800;
+      letter-spacing:.04em;
+    }
+    .test-banner .container{
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+      padding:10px 16px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      background:#ffffff;
+      border:1px solid #fecdd3;
+      color:var(--danger);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    header{
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, rgba(255,255,255,0) 100%);
+      position:sticky; top:0; z-index:10;
+      border-bottom:1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 220px;
+    }
+    .logo{
+      width:38px; height:38px;
+      border-radius:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 22px rgba(27,111,220,.22);
+    }
+    .brand strong{display:block; font-size:15px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    .actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+    }
+    .btn.primary{
+      background: var(--accent);
+      border-color: var(--accent);
+      color:#fff;
+    }
+    .btn:active{transform: translateY(1px)}
+    .search{
+      display:flex; align-items:center; gap:8px;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:12px;
+      padding:10px 12px;
+      min-width: min(420px, 100%);
+    }
+    .search input{
+      border:0; outline:0; width:100%;
+      font-size:14px;
+    }
+
+    nav{
+      border-top:1px solid var(--border);
+      background:#fff;
+    }
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap;
+      padding:10px 0;
+    }
+    .nav a{
+      font-weight:800;
+      font-size:13px;
+      color:var(--text);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+    }
+    .nav a:hover{
+      background:#f1fff7;
+      border-color:#d9ffe1;
+      text-decoration:none;
+    }
+
+    .hero{
+      padding:22px 0 10px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-main h1{
+      margin:0;
+      font-size:22px;
+      line-height:1.3;
+    }
+    .hero-main p{
+      margin:0;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .hero-badges{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;
+    }
+    .badge{
+      font-size:12px;
+      font-weight:800;
+      color:#0b3a78;
+      background:#e9ffed;
+      border:1px solid #cfffe1;
+      padding:7px 10px;
+      border-radius:999px;
+    }
+    .hero-art{
+      position:absolute;
+      right:-30px; top:-30px;
+      width:220px; height:220px;
+      border-radius:60px;
+      background: radial-gradient(circle at 30% 30%, rgba(27, 220, 82, 0.35), rgba(27, 220, 79, 0) 60%),
+                  radial-gradient(circle at 70% 60%, rgba(15, 168, 28, 0.25), rgba(15, 168, 46, 0) 55%);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+    .hero-side{
+      padding:16px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .hero-side h2{
+      margin:0;
+      font-size:14px;
+      letter-spacing:.02em;
+    }
+    .quicklinks{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    .ql{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      background:#fff;
+    }
+    .ql strong{display:block; font-size:13px}
+    .ql span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+
+    main{padding:10px 0 26px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    .section{
+      padding:16px;
+    }
+    .section h3{
+      margin:0 0 10px;
+      font-size:16px;
+    }
+    .list{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .item{
+      display:flex;
+      gap:10px;
+      padding:12px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+      align-items:flex-start;
+    }
+    .date{
+      font-size:12px;
+      font-weight:900;
+      color:#0b3a78;
+      background:#e9ffed;
+      border:1px solid #cfffd5;
+      padding:6px 8px;
+      border-radius:10px;
+      min-width: 82px;
+      text-align:center;
+      flex:0 0 auto;
+    }
+    .item a{font-weight:800; color:var(--text)}
+    .item p{
+      margin:4px 0 0;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:650;
+    }
+
+    .services{
+      margin-top:16px;
+    }
+    .service-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .svc{
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+    }
+    .svc strong{display:block; font-size:13px}
+    .svc span{display:block; font-size:12px; color:var(--muted); margin-top:4px}
+
+    footer{
+      border-top:1px solid var(--border);
+      background:#fff;
+      padding:18px 0;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .foot{
+      display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .foot strong{color:var(--text)}
+    .foot a{color:var(--muted)}
+    .foot a:hover{color:var(--text); text-decoration:none}
+
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      .service-grid{grid-template-columns: 1fr}
+      .brand{min-width:auto}
+      .search{min-width: 100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="test-banner" role="alert" aria-live="polite">
+    <div class="container">
+      <div>
+        <span class="pill">検証用ダミーサイト</span>
+        <span style="font-weight:900;">これはテスト環境です。実在の自治体サイトではありません。</span>
+      </div>
+      <div style="font-size:12px;font-weight:800;">
+        This is a test environment. This is not an official website of any actual municipality.
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand" aria-label="サイト名">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <strong>自治体ポータル（検証用）</strong>
+            <span>Dummy Municipal Portal for Testing</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="search" role="search">
+            <label for="q" style="font-size:12px;font-weight:800;color:var(--muted)">サイト内検索</label>
+            <input id="q" name="q" type="search" placeholder="例：ごみ / 子育て / 手続き" />
+          </div>
+          <button class="btn">やさしい日本語</button>
+          <button class="btn">English</button>
+          <button class="btn primary">緊急情報</button>
+        </div>
+      </div>
+
+      <nav aria-label="グローバルナビ">
+        <div class="nav">
+          <a href="#news">お知らせ</a>
+          <a href="#life">くらしの情報</a>
+          <a href="#procedures">手続き・申請</a>
+          <a href="#children">子育て</a>
+          <a href="#tourism">観光・イベント</a>
+          <a href="#city">市政情報</a>
+          <a href="#contact">お問い合わせ</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="card hero-main">
+          <div class="hero-art" aria-hidden="true"></div>
+          <h1>住民向け情報ポータル（検証用テンプレート）</h1>
+          <p>
+            ここは UI・導線・プロキシ/PAC・CORS 等の動作確認のためのダミー画面です。
+            固有名詞・ロゴ・文言は入れていません。
+          </p>
+          <div class="hero-badges" aria-label="注目リンク">
+            <span class="badge">防災情報（ダミー）</span>
+            <span class="badge">ごみ分別（ダミー）</span>
+            <span class="badge">子育て（ダミー）</span>
+            <span class="badge">申請手続き（ダミー）</span>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn primary" href="#procedures">オンライン申請（ダミー）</a>
+            <a class="btn" href="#news">最新のお知らせへ</a>
+          </div>
+        </div>
+
+        <aside class="card hero-side" aria-label="クイックアクセス">
+          <h2>よく使うメニュー（ダミー）</h2>
+          <div class="quicklinks">
+            <a class="ql" href="#procedures">
+              <strong>手続き一覧</strong>
+              <span>住民票 / 税 / 各種証明（ダミー）</span>
+            </a>
+            <a class="ql" href="#life">
+              <strong>くらしの情報</strong>
+              <span>生活・環境・交通（ダミー）</span>
+            </a>
+            <a class="ql" href="#contact">
+              <strong>問い合わせ</strong>
+              <span>電話・フォーム（ダミー）</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <section id="news" class="card section" aria-label="お知らせ">
+        <h3>お知らせ（ダミー）</h3>
+        <ul class="list">
+          <li class="item">
+            <div class="date">01/22</div>
+            <div>
+              <a href="#">【テスト】サイト表示・検索ボックスの動作確認</a>
+              <p>クリック先はダミーです。UI確認用のカードです。</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="date">01/20</div>
+            <div>
+              <a href="#">【テスト】申請フォーム導線のリンク確認</a>
+              <p>遷移・CORS・プロキシ設定などの検証に利用してください。</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="date">01/18</div>
+            <div>
+              <a href="#">【テスト】アクセシビリティ（見出し/ARIA）の確認</a>
+              <p>見出し階層、キーボード操作、読み上げ対応の確認用。</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="life" class="card section" aria-label="くらしの情報">
+        <h3>くらしの情報（ダミー）</h3>
+        <ul class="list">
+          <li class="item">
+            <div class="date">カテゴリ</div>
+            <div>
+              <a href="#">ごみ・環境（ダミー）</a>
+              <p>分別、収集日、環境施策などの導線テストに。</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="date">カテゴリ</div>
+            <div>
+              <a href="#">交通・道路（ダミー）</a>
+              <p>お知らせ一覧→詳細→PDF等の遷移確認に。</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="date">カテゴリ</div>
+            <div>
+              <a href="#">健康・福祉（ダミー）</a>
+              <p>フォーム送信→完了画面などの動作確認に。</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="services card section services" aria-label="サービス">
+      <h3>サービス・目的別（ダミー）</h3>
+      <div class="service-grid">
+        <a class="svc" id="procedures" href="#">
+          <strong>手続き・申請</strong>
+          <span>オンライン申請導線（ダミー）</span>
+        </a>
+        <a class="svc" id="children" href="#">
+          <strong>子育て</strong>
+          <span>制度案内ページ（ダミー）</span>
+        </a>
+        <a class="svc" id="tourism" href="#">
+          <strong>観光・イベント</strong>
+          <span>一覧・詳細カード（ダミー）</span>
+        </a>
+        <a class="svc" id="city" href="#">
+          <strong>市政情報</strong>
+          <span>計画・会議資料（ダミー）</span>
+        </a>
+        <a class="svc" href="#">
+          <strong>防災</strong>
+          <span>緊急情報バナー（ダミー）</span>
+        </a>
+        <a class="svc" href="#">
+          <strong>事業者向け</strong>
+          <span>申請・補助金導線（ダミー）</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="card section" aria-label="お問い合わせ">
+      <h3>お問い合わせ（ダミー）</h3>
+      <p style="margin:0;color:var(--muted);font-weight:650;">
+        ここは検証用のため、実在する窓口情報は掲載しません。フォーム送信やリンク遷移のテストに置き換えてください。
+      </p>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="alert('ダミーです：問い合わせフォームへ遷移する想定')">問い合わせフォーム（ダミー）</button>
+        <button class="btn" onclick="alert('ダミーです：電話発信する想定')">電話（ダミー）</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <strong>自治体ポータル（検証用）</strong><br>
+          <span>※本ページはテスト目的のダミーUIです（実在組織を示す情報は含めません）。</span>
+        </div>
+        <div>
+          <a href="#">利用規約（ダミー）</a> ・
+          <a href="#">プライバシー（ダミー）</a> ・
+          <a href="#">サイトマップ（ダミー）</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div
+    id="chatbot-anchor"
+    style="position: fixed; bottom: 70pt; right: 10px; z-index: 2147483647;">
+</div>
+<script src="https://storage.govai.jp/bundle.js">
+</script>
+<script>
+    const cityId="646eddb1-33ed-4530-b22b-0ee9cd467f20";
+    addChatbot(cityId);
+</script>
+</body>
+</html>
